@@ -2033,6 +2033,134 @@ def main():
          f'{F61["classes"].shape[0]} classes, greedy cover {len(F61["greedy_cover"])} cuts every row {fr61}; css-sweep8 on '
          f'the {len(rows8_61)} rows of its rule {ok61d}; files match the manifests {file61}')
 
+    # G62 (R75): results/2026-11-28_r75-sandbox.  (a) css-sweep8 (results/2026-11-28_css-sweep8; three CSS searches on
+    # each of the 20 rows registered in R74, as rows of the R74 list): the rows it realised are those of its realisations
+    # file, re-checked as in G56.  (b) realisations_gf4.npz: R30 rows 807 and 973, the two undecided rows realised over
+    # GF(3) in R56, realised over GF(4) with rank function exactly h (sandbox): the stored GF(4) vectors have GF(4) ranks
+    # h on the 63 unions; the stored GF(2) columns are their images phi(v), phi(w v) under restriction of scalars; s41's
+    # verify at kappa = 2 (column-group ranks 2h, cut ranks of the graph it builds 4 rep); stabcert on the stored graph
+    # when it has at most 64 qubits.  Every new row an extreme ray of QLR5 in a new S6 orbit; undecided_reps.npy is the
+    # R74 list without them; counts, every_d, the ci3 block, qutrit_r56 and the frontier; oddchar_270.json covers the 270
+    # rows of R74's every_d open list with s17's disjoint pairs, all feasible; the manifests of the two new folders.
+    D62 = os.path.join(base44, '2026-11-28_r75-sandbox')
+    ST62 = _js20.load(open(os.path.join(D62, 'status.json')))
+    RF62, FN62 = ST62['realisations_files'], ST62['frontier']['file']
+    file62 = True
+    for d62, f62 in [(D62, ['README.txt', 'undecided_reps.npy', 'status.json', FN62, 'oddchar_270.json'] + RF62),
+                     (os.path.join(base44, '2026-11-28_css-sweep8'), ['JOB_STATUS.json', 'css-sweep8.log', 'css_sweep8.npz',
+                                                                      'css_sweep8.npz.json', 'css_sweep8.plain.npz'])]:
+        M62 = _js20.load(open(os.path.join(d62, 'manifest.json')))
+        file62 = file62 and sorted(M62['files']) == sorted(f62) and all(
+            _h33.sha256(open(os.path.join(d62, f), 'rb').read()).hexdigest() == e['sha256'] for f, e in M62['files'].items())
+    i61 = np.flatnonzero(keep61)
+    # (a) css-sweep8
+    J62 = _js20.load(open(os.path.join(base44, '2026-11-28_css-sweep8', 'css_sweep8.npz.json')))
+    tr62 = sorted(set(int(k.split(':')[0]) for k in J62['best_residual']) | set(J62['found_rows']))
+    R8n62 = [f for f in RF62 if f != 'realisations_gf4.npz']
+    Q62a = np.load(os.path.join(D62, R8n62[0]), allow_pickle=False) if R8n62 else None
+    rows62a = [int(x) for x in Q62a['row']] if R8n62 else []
+    ok62a = (tr62 == ST61['css_sweep8_registered']['rows74'] == rows8_61 and len(R8n62) == (1 if J62['found_rows'] else 0)
+             and (J62['rays'], J62['rows'], J62['lam'], J62['seed']) == (L61.shape[0], 20, 2, 20261209))
+    if R8n62:
+        gr62a = [bool(x) for x in Q62a['graph']]
+        ok62a = (ok62a and len(rows62a) == len(set(rows62a)) and keep61[rows62a].all()
+                 and sorted(J62['found_rows']) == sorted(int(x) for x in Q62a['row74'])
+                 and [int(i61[int(x)]) for x in Q62a['row74']] == rows62a and [int(i53[int(x)]) for x in Q62a['row60']] == rows62a
+                 and set(str(x) for x in Q62a['job']) == {'css-sweep8'} and (Q62a['lam'] == 2).all()
+                 and np.array_equal(Q62a['rep'].astype(np.int64), U44[rows62a]) and all(gr62a)
+                 and sum(_sc.verify_realisation(U44[r], 2, Q62a['sizes'][k], Q62a['rows'][k]) for k, r in enumerate(rows62a))
+                 == len(rows62a)
+                 and sum(_css47.verify(U44[r], 1, [int(c) for c in Q62a['cols'][k][:int(Q62a['m'][k])]])[0]
+                         for k, r in enumerate(rows62a)) == len(rows62a))
+    # (b) the GF(4) realisations
+    Q62b = np.load(os.path.join(D62, 'realisations_gf4.npz'), allow_pickle=False)
+    rows62b = [int(x) for x in Q62b['row']]
+
+    def _rank4_62(vs):
+        basis = {}
+        for lo, hi in vs:
+            while lo | hi:
+                t = (lo | hi).bit_length() - 1
+                c = (lo >> t & 1) | ((hi >> t & 1) << 1)
+                if t in basis:
+                    blo, bhi = basis[t]                                  # basis rows have coefficient 1 at t
+                    if c == 2:
+                        blo, bhi = bhi, blo ^ bhi                        # times w
+                    elif c == 3:
+                        blo, bhi = blo ^ bhi, blo                        # times w + 1
+                    lo, hi = lo ^ blo, hi ^ bhi
+                else:
+                    if c == 2:
+                        lo, hi = lo ^ hi, lo                             # times w^-1 = w + 1
+                    elif c == 3:
+                        lo, hi = hi, lo ^ hi                             # times (w + 1)^-1 = w
+                    basis[t] = (lo, hi)
+                    break
+        return len(basis)
+
+    ok62b = rows62b == [807, 973] and (Q62b['lam'] == 4).all() and set(str(x) for x in Q62b['source']) == {'gf4-fixed'}
+    for k, r in enumerate(rows62b):
+        h62 = _ci22.h_norm(U44[r]); n62 = int(Q62b['N'][k]); m62 = int(Q62b['gf4_m'][k])
+        lo62 = [int(x) for x in Q62b['gf4_lo'][k][:m62]]; hi62 = [int(x) for x in Q62b['gf4_hi'][k][:m62]]
+        w62 = [int(h62[1 << i]) for i in range(6)]; o62 = [sum(w62[:i]) for i in range(7)]
+        cols62 = [int(c) for c in Q62b['cols'][k][:int(Q62b['m'][k])]]
+        exp62 = []
+        for lo, hi in zip(lo62, hi62):
+            exp62 += [lo | (hi << n62), hi | ((lo ^ hi) << n62)]                 # phi(v), phi(w v)
+        okv62, det62, grows62, sizes62 = _css47.verify(U44[r], 2, cols62)
+        ok62b = (ok62b and n62 == int(h62[63]) and m62 == o62[6] and exp62 == cols62 and okv62
+                 and all(_rank4_62([(lo62[j], hi62[j]) for i in range(6) if X >> i & 1 for j in range(o62[i], o62[i + 1])])
+                         == int(h62[X]) for X in range(1, 64))
+                 and [int(s) for s in Q62b['sizes'][k]] == sizes62 and bool(Q62b['graph'][k]) == (sum(sizes62) <= 64)
+                 and (not Q62b['graph'][k] or _sc.verify_realisation(U44[r], 4, Q62b['sizes'][k], Q62b['rows'][k]))
+                 and keep61[r] and int(i61[int(Q62b['row74'][k])]) == r and int(i53[int(Q62b['row60'][k])]) == r)
+    rows62 = sorted(rows62a + rows62b)
+    V62 = HF44 @ U44[rows62].T
+    ne62 = sum(1 for k in range(len(rows62)) if V62[:, k].min() >= 0 and core.rank_mod_p(HF44[V62[:, k] == 0]) == 30)
+    c62r, _ = core.class_reps(U44[rows62], core.perms31_s6(), offset=4096, width='u16')
+    no62 = len(set(c62r)) == len(rows62) and not (
+        set(c62r) & (set(c44) | set(c45) | set(c46) | set(c47) | set(c48) | set(c49) | set(c50) | set(c52) | set(c53)
+                     | set(c55) | set(c56) | set(c58) | set(c59r) | set(c61r)))
+    keep62 = keep61.copy()
+    keep62[rows62] = False
+    L62 = np.load(os.path.join(D62, 'undecided_reps.npy')).astype(np.int64)
+    EV62 = ST62['every_d']
+    acc62 = (np.array_equal(L62, U44[keep62])
+             and ST62['known_extreme_ray_orbits'] == ST61['known_extreme_ray_orbits'] + len(rows62)
+             and ST62['realised_after_submission'] == ST61['realised_after_submission'] + len(rows62)
+             and ST62['realised_rows_r75'] == rows62 and ST62['excluded'] == ST61['excluded']
+             and ST62['undecided'] == L62.shape[0] == ST61['undecided'] - len(rows62)
+             and EV62['rows'] == EV61['rows'] and EV62['unimodular'] == EV61['unimodular']
+             and EV62['open_rows'] == sorted(EV61['open_rows'] + rows62) and EV62['open'] == len(EV62['open_rows'])
+             and EV62['unimodular'] + EV62['open'] == ST62['realised_after_submission']
+             and ST62['qutrit_r56']['rows'] == ST61['qutrit_r56']['rows'] == [807, 973] and ST62['qutrit_r56']['qubits_r75'])
+    C62 = ST62['ci3']
+    new62 = sorted(int(i53.tolist().index(r)) for r in rows62)
+    ok62c = ({k: v for k, v in C62.items() if k != 'realised_rows60'}
+             == {k: v for k, v in ST61['ci3'].items() if k != 'realised_rows60'}
+             and {k: v for k, v in C62['realised_rows60'].items() if int(k) not in new62} == ST61['ci3']['realised_rows60']
+             and all(C62['realised_rows60'][str(k)]['ci3'] == 'feasible' and R60c[str(k)]['infeasible'] is None
+                     for k in new62))
+    F62 = np.load(os.path.join(D62, FN62), allow_pickle=False)
+    fr62 = bool(np.array_equal(F62['rows'], np.flatnonzero(keep62))
+                and F62['cut'].shape == (F62['classes'].shape[0], L62.shape[0])
+                and F62['cut'].any(0).all() and F62['cut'][F62['greedy_cover']].any(0).all())
+    O62 = _js20.load(open(os.path.join(D62, 'oddchar_270.json')))
+    ok62d = (O62['rows30'] == EV61['open_rows'] and len(O62['rows30']) == 270 and O62['infeasible_rows'] == []
+             and O62['verdicts'] == {'feasible': O62['pairs']} and sorted(int(k) for k in O62['per_row']) == O62['rows30']
+             and all(v['pairs'] == v['verdicts'].get('feasible', -1)
+                     == len(_ci22.pairs_for(_ci22.h_norm(U44[int(k)]), 'disjoint')) for k, v in O62['per_row'].items())
+             and sum(v['pairs'] for v in O62['per_row'].values()) == O62['pairs'])
+    gate('G62 sandbox and laptop of 2026-11-28: rows 807 and 973 over GF(4); css-sweep8; odd-characteristic screen',
+         ok62a and ok62b and ok62c and ok62d and ne62 == len(rows62) and no62 and acc62 and fr62 and file62,
+         f'css-sweep8 on its 20 rows realised {len(rows62a)} (R30 rows {rows62a}), re-verified {ok62a}; R30 rows 807 and 973 '
+         f'over GF(4): GF(4) ranks h, GF(2) images, s41 verify at kappa 2, stabcert where at most 64 qubits {ok62b}; '
+         f'{ne62} extreme rays of QLR5, new S6 orbits {no62}; {ST62["known_extreme_ray_orbits"]} known / '
+         f'{ST62["undecided"]} undecided, every d {EV62["unimodular"]} certified / {EV62["open"]} open {acc62}; ci3 block '
+         f'{ok62c}; frontier {F62["classes"].shape[0]} classes, greedy cover {len(F62["greedy_cover"])} cuts every row '
+         f'{fr62}; odd-characteristic screen on the 270 open rows, {O62["pairs"]} pairs, all feasible {ok62d}; files match '
+         f'the manifests {file62}')
+
     if a.full:
         R29l = _r29.lrs_rays(A29)
         if R29l is None:

@@ -1,0 +1,35 @@
+{
+ "date": "2026-11-28",
+ "tag": "r75-sandbox",
+ "files": {
+  "README.txt": {
+   "bytes": 5990,
+   "sha256": "177c96cfad330708203dd8e9c89d4b1cb67555173d845da6ad5bc06347c39e3d"
+  },
+  "frontier_1029.npz": {
+   "bytes": 12863,
+   "sha256": "ca0569b6aa551f0d19b65ca9f8a024d68ea258ffd0a488ea86798f4521950c70"
+  },
+  "oddchar_270.json": {
+   "bytes": 26012,
+   "sha256": "4954e0fccc10378bd33a3f639fa621e6b625d98a7a8cda60ba8273c7e01f9725"
+  },
+  "realisations_2.npz": {
+   "bytes": 6400,
+   "sha256": "7fffffff38ff40237c8b4ea52efd3ae4935a4e956676c9603b79b53615a63426"
+  },
+  "realisations_gf4.npz": {
+   "bytes": 9420,
+   "sha256": "53da3614cd00a1ab13a5918a8e2966807e71fc4769dd38be7370a9c6b62db226"
+  },
+  "status.json": {
+   "bytes": 16875,
+   "sha256": "d74b0f09a5b734b54c972169450f0ff574e59aeba11d58d9444a083734a09102"
+  },
+  "undecided_reps.npy": {
+   "bytes": 47434,
+   "sha256": "bdc0c3a72ecf6abc60af4ba23262ef75d975138a1f9fa610e0ce674c80e892ec"
+  }
+ },
+ "note": "sha256 of every other file of this folder"
+}

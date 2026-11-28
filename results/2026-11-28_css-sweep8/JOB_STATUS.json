@@ -1,0 +1,12 @@
+{
+ "job": "css-sweep8",
+ "mode": "full",
+ "host": "ClarkDellG16",
+ "nproc": 32,
+ "start_utc": "2026-11-28T11:34:33Z",
+ "end_utc": "2026-11-28T13:34:34Z",
+ "elapsed_s": 7201.1,
+ "exit_code": 0,
+ "cmd": "rm -f css_sweep8.npz css_sweep8.npz.json css_sweep8.plain.npz && python3 scripts/s41_css_search.py results/2026-11-28_r74-sandbox/undecided_reps.npy --rows 22,24,27,66,95,124,166,178,231,375,389,427,447,470,534,549,643,678,698,715 --budget 32:3600x3 --seed 20261209 --out css_sweep8.npz && python3 scripts/s41_css_search.py --check css_sweep8.npz results/2026-11-28_r74-sandbox/undecided_reps.npy",
+ "checks": "a 'kernel: ... OpenMP threads <all cores>' line; one 'row k: FOUND after ... verified (...)' line for each hit; the line 'lambda=2 (CSS, kappa=1): 20 rays tried, n realised and independently verified'; no WARNING lines; the --check run ends with ALL OK. Row indices refer to results/2026-11-28_r74-sandbox/undecided_reps.npy; the outputs are rewritten after every hit"
+}

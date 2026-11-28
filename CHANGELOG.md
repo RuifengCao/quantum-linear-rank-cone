@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## R75 (2026-11-28) -- R30 rows 807 and 973 realised for qubits by way of GF(4); odd-characteristic screen; results of `css-sweep8`; gate G62
+- `results/2026-11-28_r75-sandbox/realisations_gf4.npz` (sandbox): R30 rows 807 and 973 (N = 18 and 16), the two
+  undecided orbits that R56 realised over GF(3), realised over GF(4) with rank function exactly h by a fixed-structure
+  search (the three parties the ranks force into a common part, R56, fixed as coordinate subspaces; 807: 6 of 6
+  searches, 1-19 s; 973: 4 of 6, 4-67 s [empirical]). Restriction of scalars turns each into a GF(2) arrangement with
+  rank function 2h, i.e. a qubit CSS realisation at λ = 4: 72 qubits for 807 (certificate the CSS matrix alone, as for
+  R30 row 96) and 64 for 973 (graph stored). Over GF(2) at λ ≤ 3 every search had stopped one or two ranks short. So
+  neither row separates the qubit and qutrit cones; what stopped them over GF(2) was the size of the field, not its
+  characteristic [inference]. The GF(4) search itself is sandbox code (in the bundle). It is no shortcut in general: on
+  rows with N = 26-32 (two or three parties fixed) it stayed 21-46 ranks short after 1-2 minutes, where the GF(2)
+  searches reach 1, and a GF(4) port of the CSS search, without the fixed parties, stopped 12 and 6 ranks short on rows
+  807 and 973 after 60 s [empirical].
+- `results/2026-11-28_r75-sandbox/oddchar_270.json` (sandbox): the screen of `scripts/s33_ci_oddchar.py` (one common
+  information plus the seven-variable forms that hold in odd characteristic) on the 270 orbits realised after submission
+  without a certificate for every d, with s17's disjoint pairs: 77,453 pairs, all feasible [floating-point LP verdicts],
+  so it finds no orbit in the qubit cone outside an odd-d cone.
+- `results/2026-11-28_css-sweep8/` (job `css-sweep8`, 2.0 h on the 32-thread laptop, run on the R74 commit): three
+  searches of 3,600 s with seed 20261209 on each of the 20 rows registered in R74. `css-sweep8` realised R30 rows 134
+  and 235 (rows 66 and 124 of the R74 list; N = 30 and 28) after 2,016 s and 139 s; the other 18 ended at best residuals
+  1 (5 rows), 2 (10 rows), 3 (2 rows), 5 (1 row).
+- `results/2026-11-28_r75-sandbox/` also holds `realisations_2.npz`, `undecided_reps.npy` (the R74 list without the 4
+  new rows: 763 rows), `frontier_1029.npz` (5 of the 308 classes of R74 are violated by the new orbits; the other 303
+  cut all but one row, which got a new class, greedy cover 179; every class re-checked exactly), `status.json` and
+  README.txt. Re-checked: GF(4) ranks h and the images of the GF(4) vectors; s41's verify (at κ = 2 for 807 and 973);
+  stabcert on the stored graphs; extreme rays of QLR5 with tight rank 30; S6 orbits new against the 1,025 known; and
+  with independent code (the library of the R56 review).
+- Counts: 1,915,914 excluded (unchanged), 1,029 known, 763 undecided; 388 orbits realised after submission, 114 of them
+  certified for every d and 274 open. The undecided rows with N ≤ 21 are gone. The new rows of the R60 list came out
+  feasible in the completed `ci3` run, as realised rows have to.
+- `selftest.py`: gate G62 (the two manifests; css-sweep8's rows and hits; for 807 and 973 the GF(4) ranks by a separate
+  bit-sliced GF(4) rank, the columns as images of the GF(4) vectors, s41's verify at κ = 2, stabcert where at most 64
+  qubits; extreme rays, new orbits; the undecided list, counts, every_d, the ci3 block, qutrit_r56; the frontier; the
+  odd-characteristic record against s17's pairs). A tamper test in the sandbox (one GF(4) coordinate of row 807 changed,
+  row 973 claimed certified for every d, a row dropped from the undecided list, one pair taken from the
+  odd-characteristic record) makes G62 fail each time and no other gate.
+- `VERSION`: R75. README: header; §2b (`css-sweep8`); §7 (the paragraph on the smallest orbits rewritten: rows 807 and
+  973 realised for qubits); 79 gate lines (§2, §3, §9). `data/` and gates G0–G61 are unchanged. `selftest.py`: 62 gate
+  lines, ALL PASS; `selftest.py --full`: 79 gate lines, ALL PASS.
+
 ## R74 (2026-11-28) -- results of `css-sweep7`: one more orbit realised (R30 row 572); `css-sweep8` registered; gate G61
 - `results/2026-11-28_css-sweep7/` (job `css-sweep7`, 1.0 h on the 32-thread laptop, run on the R72 commit): eight
   searches of 3,600 s with seed 20261208 on each of the 4 rows that `css-sweep6` had left at best residual 1, as rows of

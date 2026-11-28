@@ -1,0 +1,9 @@
+kernel: gcc -O3 -march=native -fopenmp; OpenMP threads 32
+row 124: FOUND after 139.0 s, verified (shape, column_ranks, graph_cut_ranks, stabcert); 1 found, 1 of 60 searches done (139 s)
+row 66: FOUND after 2016.4 s, verified (shape, column_ranks, graph_cut_ranks, stabcert); 2 found, 3 of 60 searches done (2016 s)
+50 of 60 searches done, 2 found (7200 s)
+lambda=2 (CSS, kappa=1): 20 rays tried, 2 realised and independently verified (7200s)
+certificates -> css_sweep8.npz (graphs with at most 64 qubits), all hits -> css_sweep8.plain.npz
+row 124: ok {'shape': True, 'column_ranks': True, 'graph_cut_ranks': True, 'stabcert': True}
+row 66: ok {'shape': True, 'column_ranks': True, 'graph_cut_ranks': True, 'stabcert': True}
+2 plain certificates, 2 graph certificates: ALL OK
