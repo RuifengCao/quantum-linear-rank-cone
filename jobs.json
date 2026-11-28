@@ -892,6 +892,22 @@
    ],
    "tag": "css-sweep8",
    "checks": "a 'kernel: ... OpenMP threads <all cores>' line; one 'row k: FOUND after ... verified (...)' line for each hit; the line 'lambda=2 (CSS, kappa=1): 20 rays tried, n realised and independently verified'; no WARNING lines; the --check run ends with ALL OK. Row indices refer to results/2026-11-28_r74-sandbox/undecided_reps.npy; the outputs are rewritten after every hit"
+  },
+  "css-sweep9": {
+   "tier": "X",
+   "needs": [
+    "gcc"
+   ],
+   "runtime": "at most 1.0 h on 32 threads (R76, for daytime use): the CSS search of R52 (scripts/s41_css_search.py) with a new seed, four searches of 3,600 s (budget 32:3600x4) on each of the 7 undecided rows whose last lambda = 2 laptop search ended at best residual 1 (css-sweep7: R30 rows 303 and 838; css-sweep8: R30 rows 50, 57, 184, 694 and 718), rows 24, 27, 94, 163, 425, 445, 534 of results/2026-11-28_r75-sandbox/undecided_reps.npy (N = 26-30): 28 searches, one round",
+   "cmd": "rm -f css_sweep9.npz css_sweep9.npz.json css_sweep9.plain.npz && python3 scripts/s41_css_search.py results/2026-11-28_r75-sandbox/undecided_reps.npy --rows 24,27,94,163,425,445,534 --budget 32:3600x4 --seed 20261210 --out css_sweep9.npz && python3 scripts/s41_css_search.py --check css_sweep9.npz results/2026-11-28_r75-sandbox/undecided_reps.npy",
+   "smoke": "rm -f css_sweep9.npz css_sweep9.npz.json css_sweep9.plain.npz && python3 scripts/s41_css_search.py results/2026-11-28_r75-sandbox/undecided_reps.npy --rows 24,27 --budget 32:3 --seed 20261210 --out css_sweep9.npz && python3 scripts/s41_css_search.py --check css_sweep9.npz results/2026-11-28_r75-sandbox/undecided_reps.npy",
+   "outputs": [
+    "css_sweep9.npz",
+    "css_sweep9.npz.json",
+    "css_sweep9.plain.npz"
+   ],
+   "tag": "css-sweep9",
+   "checks": "a 'kernel: ... OpenMP threads <all cores>' line; one 'row k: FOUND after ... verified (...)' line for each hit; the line 'lambda=2 (CSS, kappa=1): 7 rays tried, n realised and independently verified'; no WARNING lines; the --check run ends with ALL OK. Row indices refer to results/2026-11-28_r75-sandbox/undecided_reps.npy; the outputs are rewritten after every hit"
   }
  }
 }

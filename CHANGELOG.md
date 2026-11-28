@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## R76 (2026-11-28) -- `css-sweep9` registered (four more CSS searches on the 7 rows still at residual 1)
+- `jobs.json`: `css-sweep9`, the CSS search of R52 (`scripts/s41_css_search.py`, seed 20261210, budget `32:3600x4`) on
+  the 7 undecided rows whose last λ = 2 laptop search ended at best residual 1 (`css-sweep7`: R30 rows 303 and 838;
+  `css-sweep8`: R30 rows 50, 57, 184, 694 and 718), as rows of the R75 list (24, 27, 94, 163, 425, 445, 534; N = 26–30):
+  four searches of 3,600 s each, 28 searches in one round, at most 1.0 h on 32 threads. Rows with N ≤ 30 at best
+  residual 1 were realised at about 0.1 per search-hour in `css-sweep3` … `css-sweep6` (11 in 107) and at about 0.03 in
+  `css-sweep7` and `css-sweep8` (3 in 89) [empirical, small samples].
+- Sandbox: the smoke passes through `scripts/run_job.py` (ALL OK); all 28 searches ran for 3 s each ('7 rays tried',
+  nothing found).
+- README: header (the R75 paragraph also re-wrapped); §2b (`css-sweep9`). `VERSION`: R76. Nothing else changed: no
+  script, no gate, no data. `selftest.py`: 62 gate lines, ALL PASS; `selftest.py --full`: 79 gate lines, ALL PASS.
+
 ## R75 (2026-11-28) -- R30 rows 807 and 973 realised for qubits by way of GF(4); odd-characteristic screen; results of `css-sweep8`; gate G62
 - `results/2026-11-28_r75-sandbox/realisations_gf4.npz` (sandbox): R30 rows 807 and 973 (N = 18 and 16), the two
   undecided orbits that R56 realised over GF(3), realised over GF(4) with rank function exactly h by a fixed-structure
