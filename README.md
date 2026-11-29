@@ -169,6 +169,11 @@ data bundled, a static Normaliz binary included, resumable long runs.
 > screen of R75 now covers every orbit realised after submission without a certificate for every d
 > (`results/2026-11-29_r77-sandbox/oddchar_5.json`). No further search is registered. `data/` and gates G0–G62 are
 > unchanged; the new gate G63 checks the two new folders.
+> Round R78 (2026-11-29) adds two records for the write-up of the catalogue (`results/2026-11-29_r78-sandbox/`): the
+> realisation searches and E2 verdicts behind each of the 760 undecided orbits (`scripts/s45_row_history.py`), and the
+> four forms of the exclusions with two common informations, written out with their facet test
+> (`scripts/s46_ci2_inequalities.py`): two of them are facets of the stabilizer cone of every prime local dimension.
+> `data/`, the counts and gates G0–G63 are unchanged; the new gate G64 rebuilds both records.
 > Release R37 ([10.5281/zenodo.23303466](https://doi.org/10.5281/zenodo.23303466))
 > is the archived version cited by the first version of the paper *Stabilizer entropy cones as self-dual slices of
 > linear rank cones: a five-party gap and dependence on the local dimension* (X. Song and R. Cao,
@@ -794,7 +799,7 @@ single-source lines in `data/dfz_ref28.csv`; optional `rays5` cross-check.
 
 ```
 # ---- A. Verify the completed results (optional, ~3 minutes in total) ----
-python3 selftest.py --full            # 80 gate lines + ALL PASS, ~8 min; must be all green first
+python3 selftest.py --full            # 81 gate lines + ALL PASS, ~8 min; must be all green first
 python3 scripts/s1_build_qlr.py --variant pure28 --workers 25     # seconds
 python3 scripts/s2_judge.py QLR_H_pure28.npy                      # expect: violated 0
 python3 scripts/s3_rank19.py QLR_H_pure28.npy                     # expect: 18/19, only #19 has rank 29
@@ -906,7 +911,7 @@ passed in the sandbox (and, optionally, in the manual CI workflow
 
 | Stage | Command essentials | Purpose / expectation |
 | --- | --- | --- |
-| selftest | `selftest.py [--full] [--workers N]` | 80 regression gate lines (G0–G63 with G2b and G10b, G29b, G31b–G36b, G38b–G43b, G47b) + ALL PASS; run first on any machine |
+| selftest | `selftest.py [--full] [--workers N]` | 81 regression gate lines (G0–G64 with G2b and G10b, G29b, G31b–G36b, G38b–G43b, G47b) + ALL PASS; run first on any machine |
 | s1 | `--variant pure28` (current) / `pure`, `v3`, `pure2` (historical) | build the H-representation; seconds |
 | s2 | `s2_judge.py <H.npy>` | 760 graph-state judge; `pure*` variants must give 0 violations |
 | s3 | `s3_rank19.py <H.npy> [--extra-rows X]` | tight-rank test of the 19 HEC rays; pure28 → 18/19 |
@@ -933,6 +938,8 @@ passed in the sandbox (and, optionally, in the manual CI workflow
 | s42 | `s42_ci2_ingleton.py rays.npy [--rows …] [--maxsize M] [--nested] [--workers W] [--hours H] --out out.json [--resume]` ; `--self-test` | R55: two common informations on the 8-element extension A..F, Z₁, Z₂ (Z₂ of a pair that may contain Z₁) with every Shannon row and every set-valued conditional Ingleton instance that involves Z₁ or Z₂ (A, B, C, D disjoint unions of elements, K a union of others; R29 used single elements), by cutting planes; one LP per pair of pairs, a row stops at its first infeasible one; floating-point verdicts, so an infeasible row is a candidate exclusion until certified exactly. `--self-test`: every row on random subspace arrangements over GF(2) and GF(3), known answers, cutting planes against the LP with all rows |
 | s43 | `s43_certify_ci2.py rays.npy --ci2 ci2.json --out certs.json [--workers W]` ; `--check certs.json` ; `--self-test` | R56: exact certificates for the rows that s42 reports infeasible. The cutting-plane LP of s42 is run until it is infeasible, the Farkas dual is solved over the rows it used and its support exactly over the rationals (as in `s17_certify`). A certificate lists Shannon, set-valued conditional Ingleton and common-information rows with rational multipliers, and the five-party inequality F_S it proves: valid for the stabilizer states of every prime dimension, violated by the ray. The checker `epr1kit.stabcert.verify_exclusion_ci2` rebuilds every row from its descriptor without the row-building code of s42 and s43; s43 runs it before writing a certificate and in `--check`, gate G50 runs it again. `--self-test`: rows excluded in R30 get certificates with a second common information (plain and nested) that the checker accepts; it rejects all tampered versions (an inequality multiplier made negative or doubled, a common-information term dropped, the certificate applied to a known extreme ray); a known extreme ray gets none |
 | s44 | `s44_fixed_search.py rays.npy [--rows …] (--seconds S [--copies C] \| --budget N:S[xC],…) [--workers W] --out certs.npz` ; `--check certs.npz rays.npy` ; `--self-test` | R56: the CSS search of s41 (λ = 2) with a forced part fixed. When three parties meet pairwise in one common subspace T and their sum is T plus a direct sum (both read off h; proved for any field), the three are fixed as coordinate subspaces and the other three are annealed (kernel `cc/s44_fixed_anneal.c`); rows without such a triple are skipped. Every hit is re-verified by s41's verify before it is written; outputs in the formats of s41 |
+| s45 | `s45_row_history.py LIST.npy --out row_history.json [--csv row_history.csv]` | R78: for each row of an undecided list, every laptop realisation search since `a2-long` that reached it (read from `jobs.json` and the job folders; rows matched by the ray, the rows of a job from its command, seconds from its budget bands, s44 only on rows with a forced triple): job, kind, λ, seconds, searches, best residual; and the E2 verdicts at maxsize 2 with nested pairs and at maxsize 3. A lower bound on the effort (earlier server and sandbox searches are not included) |
+| s46 | `s46_ci2_inequalities.py --status STATUS.json --out ci2.json [--txt ci2.txt]` | R78: the four forms of the exclusions with two common informations (R56, R57): certificates re-checked exactly (`epr1kit.stabcert.verify_exclusion_ci2`), forms in S(X) notation, S6 orbits, value on the excluded ray, validity on the known realisable vectors, the facet test of s19 on the vectors known for every d and on all known vectors, and the undecided rows their images cut |
 | s33 | `s33_ci_oddchar.py --rows … [--pairs disjoint/all] [--out …]` | R38: exploratory screen -- common information + the seven-variable forms valid in odd characteristic (DFZ (65), (LB)_2, BKL (6.17) corrected) on the extension; floating-point verdicts |
 | s34 | `s34_six_party_survey.py --check [--full]` ; `--self-test` ; `--enumerate --out …` ; `--survey --lists … --out … --seconds S` ; `--nonfano --lams 2,3 --seconds S` ; `--fields 2,3,4,5,7,8,9 [--controls K]` ; `--fields-python 2,3,4` ; `--transfer [--full --trials N]` ; `--transfer-anneal "n0,…,n6;…" --seconds S [--pull-nf μ]` | R40: six parties, the other direction -- every entropy vector of seven-system qubit and qutrit stabilizer states with at most one qudit per system (`cc/s35_enum7.c`, weighted graphs up to scaling), the qutrit-only orbits and their qubit realisations at multiplicity 2 (`cc/s34_anneal7.c`), and graphs over GF(q) with a prescribed cut-rank vector (`cc/s36_target7.c`; Proposition 10); exact checks over GF(2), GF(3) and GF(q). R42: Theorem 12 -- the inequality f12, every step of its proof on given states (gates G39/G39b), and the adversarial search `cc/s37_minform7.c` |
 | s35 | `s35_two_power_transfer.py --check [--full --trials N]` ; `--anneal "a:rows:n0,…,n6;…" --seconds S [--pull μ [--singles]] [--weakened c]` | R44: Theorem 14 -- the inequality f^(a) = f12 + (1 − 1/a)·U_Z on Z_{2^a} stabilizer states: exact linear algebra over Z_{2^a}, stabilizer states as Lagrangian subgroups (graph, CSS of non-free codes, non-free Lagrangians after random symplectic maps), every step of the proof on given states without compressing them (gates G40/G40b), Lemma 4(G′) tests; annealing over CSS codes and exhaustive families of codes B + 2^s·P (`cc/s38_minform_zn.c`) |
@@ -1310,6 +1317,12 @@ realised R30 rows 50, 184 and 838 (N = 30, 28 and 28); the other four (R30 rows 
 residuals 2, 1, 2 and 1; 1,032 orbits are known and 760 undecided (N = 22–32: 235, N = 33–40: 371, N = 41–64: 154). 8
 frontier classes fell to the new orbits; the other 296 cut all but seven of the 760 rows, which got 7 new classes
 (greedy cover 179). No further realisation search is registered.
+In R78 `results/2026-11-29_r78-sandbox/` records, for each of the 760 undecided rows, the laptop searches and E2 tests
+it went through (`row_history.json`: 32 runs of 26 jobs since `a2-long`; 17 rows, all with N ≤ 32, ended a CSS search
+at residual 1), and writes out the four forms of the exclusions with two common informations (`ci2_inequalities.txt`):
+the two that exclude R30 rows 810 and 962 are facets of the stabilizer cone of every prime local dimension (tight rank
+30 on the 755 orbits known for every d and the 760 six-qubit graph states); those of rows 1146 and 885 have tight
+ranks 25 and 29.
 (c) Of the 10 orbits with at most 20 qubits, eight are realised at λ = 2: by `a2-long` (addendum 19) row 981, which
 is frontier ray 294, the last undecided ray of the R27 frontier (`docs/A2_stabilizer_vs_QLR.md`; 12 qubits at λ = 1,
 a 24-qubit certificate), and row 484 (15 qubits; 30); by `a2-long2` (addendum 20) rows 434 (13; 26) and 273 (15; 30); by `a2-long3` (addendum 21) row 517 (15; 30); by the CSS search (R52) rows 970 (17; 34), 396 and 995
@@ -1440,7 +1453,7 @@ This repository is public at
 
 - **CI:** `.github/workflows/selftest.yml` installs `lrslib` and the Python
   requirements and runs `python3 selftest.py --full` on every push and pull
-  request (all 80 gate lines must pass). Every step has a time cap (job 60 min, `selftest.py --full` 40 min;
+  request (all 81 gate lines must pass). Every step has a time cap (job 60 min, `selftest.py --full` 40 min;
   each `apt-get update` attempt 150 s, three attempts), so a stalled package
   mirror fails the run within minutes instead of hanging for GitHub's 6-hour
   default; such a failure says nothing about the code -- re-run the job.

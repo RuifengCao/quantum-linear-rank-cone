@@ -1,0 +1,27 @@
+{
+ "date": "2026-11-29",
+ "tag": "r78-sandbox",
+ "files": {
+  "README.txt": {
+   "bytes": 3764,
+   "sha256": "06f3b150b6a6b342d7b63787a0c64d8062341d80617c9c692f8777df38e11f89"
+  },
+  "ci2_inequalities.json": {
+   "bytes": 5875,
+   "sha256": "7cc335689efc11139c9b2b64fa7aa6dde1948d8b3a82f0a55384262864bc2874"
+  },
+  "ci2_inequalities.txt": {
+   "bytes": 2404,
+   "sha256": "bc91b3c2a33a32f80be699cd6362d331250d865df06290fbf09a8328b2003c12"
+  },
+  "row_history.csv": {
+   "bytes": 41607,
+   "sha256": "33f87c5c5a00123a25a1f8fe6eb83a8fc88e1b81fef598de38096ea774a52d04"
+  },
+  "row_history.json": {
+   "bytes": 403841,
+   "sha256": "7b240b950bf06b3d309e7184c2a0c8f76b83319cce7d58c83218b39c87f91da3"
+  }
+ },
+ "note": "sha256 of every other file of this folder"
+}

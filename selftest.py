@@ -2255,6 +2255,52 @@ def main():
          f'{fr63}; odd-characteristic screen on {len(O63["rows30"])} more open rows, {O63["pairs"]} pairs, all feasible, '
          f'with oddchar_270 and the two GF(3) rows all {EV63["open"]} open rows {ok63d}; files match the manifests {file63}')
 
+    # G64 (R78): results/2026-11-29_r78-sandbox, two records derived for the write-up of the catalogue, rebuilt here by
+    # the scripts that wrote them and compared byte for byte: row_history.json/.csv (scripts/s45_row_history.py on the
+    # R77 list: per undecided row, every laptop realisation search since a2-long and the verdicts of E2 at maxsize 2
+    # with nested pairs and at maxsize 3) and ci2_inequalities.json/.txt (scripts/s46_ci2_inequalities.py with the R77
+    # status: the four forms of the exclusions with two common informations, re-checked exactly, with their facet test).
+    # Also: the records follow the R77 list row by row, every row tried by the CSS search and feasible in both E2 runs;
+    # the four forms verified, -2 on their rays, valid on every known vector, in four new S6 orbits, two of them facets
+    # for every prime d, none cutting an undecided row; the manifest.
+    D64 = os.path.join(base44, '2026-11-29_r78-sandbox')
+    M64 = _js20.load(open(os.path.join(D64, 'manifest.json')))
+    file64 = sorted(M64['files']) == sorted(['README.txt', 'row_history.json', 'row_history.csv', 'ci2_inequalities.json',
+                                              'ci2_inequalities.txt']) and all(
+        _h33.sha256(open(os.path.join(D64, f), 'rb').read()).hexdigest() == e['sha256'] for f, e in M64['files'].items())
+    import tempfile as _tf64
+    import s45_row_history as _s45
+    import s46_ci2_inequalities as _s46
+    h64, rec64 = _s45.build('results/2026-11-29_r77-sandbox/undecided_reps.npy')
+    C64 = _s46.build('results/2026-11-29_r77-sandbox/status.json')
+    with _tf64.TemporaryDirectory() as td64:
+        _s45.write(h64, rec64, os.path.join(td64, 'h.json'), os.path.join(td64, 'h.csv'))
+        _s46.write_txt(C64, os.path.join(td64, 'c.txt'))
+        same64 = all(open(os.path.join(td64, a64), 'rb').read() == open(os.path.join(D64, b64), 'rb').read()
+                     for a64, b64 in (('h.json', 'row_history.json'), ('h.csv', 'row_history.csv'),
+                                      ('c.txt', 'ci2_inequalities.txt')))
+    same64 = same64 and _js20.loads(_js20.dumps(C64)) == _js20.load(open(os.path.join(D64, 'ci2_inequalities.json')))
+    ok64a = (len(rec64) == L63.shape[0] == ST63['undecided']
+             and [r['row30'] for r in rec64] == [int(x) for x in np.flatnonzero(keep63)]
+             and all(any(s[1] == 'css' for s in r['searches']) for r in rec64)
+             and all(r['e2'].get(t, {}).get('verdict') == 'feasible' for r in rec64
+                     for t in ('ci2_maxsize2_nested', 'ci3_maxsize3'))
+             and sum(v['rows'] for v in h64['summary_by_N'].values()) == len(rec64))
+    I64 = C64['inequalities']
+    ok64b = (C64['forms'] == len(I64) == 4 == C64['distinct_orbits'] and all(d['verified'] for d in I64)
+             and [d['row30'] for d in I64] == [810, 962, 1146, 885] and all(d['value_on_ray'] == -2 for d in I64)
+             and all(d['every_d']['min'] == 0 == d['qubit']['min'] for d in I64)
+             and all(d['same_orbit_as'] is None and d['cuts_undecided_rows30'] == [] for d in I64)
+             and C64['facets_every_d'] == 2 and [d['row30'] for d in I64 if d['every_d']['facet']] == [810, 962]
+             and C64['known']['every_d_orbits'] == 641 + EV63['unimodular']
+             and C64['known']['qubit_orbits'] == ST63['known_extreme_ray_orbits'])
+    gate('G64 sandbox of 2026-11-29: per-row search record; the forms with two common informations',
+         ok64a and ok64b and same64 and file64,
+         f'row_history: {len(rec64)} rows of the R77 list, {len(h64["jobs"])} search runs, every row feasible in both E2 runs '
+         f'{ok64a}; ci2 forms: {C64["forms"]} verified, -2 on their rays, valid on {C64["known"]["qubit_vectors"]} known '
+         f'vectors, facets for every prime d {C64["facets_every_d"]} {ok64b}; rebuilt files identical {same64}; files match '
+         f'the manifest {file64}')
+
     if a.full:
         R29l = _r29.lrs_rays(A29)
         if R29l is None:

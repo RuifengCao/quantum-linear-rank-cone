@@ -1,0 +1,18 @@
+Five-party stabilizer inequalities from the exclusions with two common informations (4; 2 certified facets for every local dimension).
+Known vectors: 755 orbits for every d (308754 vectors with the 760 graph states), 1032 for qubits (450134 vectors); status results/2026-11-29_r77-sandbox/status.json.
+
+(1) 2 S(AB) + S(AD) + S(BD) + S(ACD) + 2 S(BCD) + S(AE) + S(BE) + S(CE) + S(ABCE) + 3 S(ADE) + 2 S(BDE) + S(CDE) >= 2 S(A) + 2 S(BC) + S(D) + 2 S(ABD) + S(E) + 2 S(ABE) + S(ACE) + 3 S(DE) + 2 S(ACDE) + S(BCDE)
+    excludes R30 row 810 (row 537 of results/2026-11-23_r54-sandbox/undecided_reps.npy): value -2; Z1 = common information of (A, B), Z2 of (C, AD); 76 terms, verified True
+    S6 orbit of size 720, same orbit as a class of data/: None; tight rank 30 (every d), 30 (qubits): facet True; cuts undecided rows []
+
+(2) S(AB) + S(AC) + S(AD) + 2 S(CD) + S(BCD) + S(ABCD) + 2 S(ACE) + 3 S(BCE) + S(ABCE) + S(ADE) + 2 S(BDE) + S(ABDE) >= S(A) + 2 S(C) + S(BC) + S(ABC) + 2 S(BD) + 2 S(ACD) + 2 S(ABE) + S(CE) + S(DE) + 3 S(BCDE) + S(ABCDE)
+    excludes R30 row 962 (row 643 of results/2026-11-23_r54-sandbox/undecided_reps.npy): value -2; Z1 = common information of (A, B), Z2 of (C, D); 73 terms, verified True
+    S6 orbit of size 720, same orbit as a class of data/: None; tight rank 30 (every d), 30 (qubits): facet True; cuts undecided rows []
+
+(3) 2 S(AC) + S(ABC) + S(BD) + 3 S(ABCD) + S(BE) + 4 S(ABE) + 4 S(ACE) + 5 S(BCE) + S(DE) + 4 S(ADE) + 2 S(ABDE) + 2 S(CDE) + 2 S(BCDE) >= S(B) + S(AB) + 2 S(C) + 4 S(BC) + S(ABD) + 2 S(ACD) + S(E) + 6 S(AE) + S(CE) + 7 S(ABCE) + 3 S(BDE) + S(ACDE) + 2 S(ABCDE)
+    excludes R30 row 1146 (row 785 of results/2026-11-23_r54-sandbox/undecided_reps.npy): value -2; Z1 = common information of (A, C), Z2 of (AB, CE); 88 terms, verified True
+    S6 orbit of size 720, same orbit as a class of data/: None; tight rank 25 (every d), 25 (qubits): facet False; cuts undecided rows []
+
+(4) S(ABC) + S(BCD) + 3 S(ABE) + 2 S(BCE) + 2 S(ADE) + 2 S(BDE) + S(CDE) >= 2 S(BC) + S(ABD) + S(ACD) + S(AE) + 2 S(BE) + S(ABCE) + S(DE) + 2 S(ABDE) + S(BCDE)
+    excludes R30 row 885 (row 591 of results/2026-11-23_r54-sandbox/undecided_reps.npy): value -2; Z1 = common information of (A, BC), Z2 of (B, AF); 69 terms, verified True
+    S6 orbit of size 360, same orbit as a class of data/: None; tight rank 29 (every d), 29 (qubits): facet False; cuts undecided rows []

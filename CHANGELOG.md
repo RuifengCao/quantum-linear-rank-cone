@@ -1,5 +1,35 @@
 # CHANGELOG
 
+## R78 (2026-11-29) -- per-row record of the undecided orbits; the forms with two common informations; gate G64
+- `scripts/s45_row_history.py` (new): for each row of an undecided list, every laptop realisation search since `a2-long`
+  that reached it, read from `jobs.json` and the job folders (rows matched by the ray; the rows of a job from its
+  command, an explicit list or the expression it evaluated; seconds from its budget bands; s44 only on rows with a
+  forced triple): job, kind (s16, s41, s44), λ, seconds, number of searches, best residual; and the verdicts of E2 at
+  maxsize 2 with nested pairs and at maxsize 3. A lower bound on the effort: the server and sandbox searches before
+  `a2-long` and the sandbox searches of later rounds are not included.
+- `scripts/s46_ci2_inequalities.py` (new): the four forms of the exclusions with two common informations (R56, R57):
+  certificates re-checked exactly (`epr1kit.stabcert.verify_exclusion_ci2`), forms in S(X) notation with their two
+  common informations, value on the excluded ray, S6 orbits (and whether one is that of a class in `data/`), validity on
+  the known realisable vectors, the facet test of s19 on the vectors known for every d and on all known vectors, and the
+  undecided rows their images cut.
+- `results/2026-11-29_r78-sandbox/`: `row_history.json` and `.csv` for the 760 rows of the R77 list (32 runs of 26 jobs;
+  every row was tried by the CSS search and is feasible in both E2 runs; 17 rows, with N = 26–32, ended a CSS search at
+  residual 1), `ci2_inequalities.json` and `.txt` (the forms that exclude R30 rows 810 and 962 are facets of the
+  stabilizer cone of every prime local dimension: tight rank 30 on the S6 images of the 755 orbits known for every d
+  together with the 760 six-qubit graph states; those of rows 1146 and 885 have tight ranks 25 and 29, undecided; none
+  of the four lies in the S6 orbit of a class in `data/`, and no image of them cuts an undecided row) and README.txt.
+  Cross-checked in the sandbox: the record agrees with the evaluation code of 2026-11-28 on all 760 rows for the 23 jobs
+  both cover, and the tight ranks with a separate recount.
+- `selftest.py`: gate G64 (rebuilds the four files with the two scripts and compares them byte for byte; the records
+  follow the R77 list, every row tried by the CSS search and feasible in both E2 runs; the four forms verified, -2 on
+  their rays, valid on all known vectors, in four new S6 orbits, two of them facets, none cutting an undecided row; the
+  manifest). A tamper test in the sandbox (the best residual of R30 row 303 changed, one of its searches dropped, the
+  form of row 885 claimed a facet, one coefficient changed in the readable list) makes G64 fail each time and no other
+  gate.
+- `VERSION`: R78. README: header; §2 (s45 and s46 in the script table); §7 (an R78 sentence); 81 gate lines (§2, §3,
+  §9). `data/`, the counts and gates G0–G63 are unchanged. `selftest.py`: 64 gate lines, ALL PASS; `selftest.py --full`:
+  81 gate lines, ALL PASS.
+
 ## R77 (2026-11-29) -- results of `css-sweep9`; odd-characteristic screen of the rows realised since; gate G63
 - `results/2026-11-29_css-sweep9/` (job `css-sweep9`, 1.0 h on the 32-thread laptop, run on the R76 commit): four
   searches of 3,600 s with seed 20261210 on each of the 7 rows registered in R76. It realised R30 rows 50, 184 and 838
