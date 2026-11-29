@@ -1,0 +1,27 @@
+{
+ "date": "2026-11-29",
+ "tag": "css-sweep9",
+ "note": "run_job css-sweep9 exit 0 on ClarkDellG16",
+ "files": {
+  "css_sweep9.npz": {
+   "bytes": 7530,
+   "sha256": "84b0fa3d34d4fd5de9760a5cbcb2e204c5ecf43e867fb01c506c4b4d625d9dbf"
+  },
+  "css_sweep9.npz.json": {
+   "bytes": 347,
+   "sha256": "b73ac3148e604b90b4cdaefcc2ec2b9550a2533f9267d027196f5729dfef0b6d"
+  },
+  "css_sweep9.plain.npz": {
+   "bytes": 5106,
+   "sha256": "35f89e56390fc71f70f1e024e6da6259695c4dccae6c1860bec7fcefd2c59df1"
+  },
+  "css-sweep9.log": {
+   "bytes": 954,
+   "sha256": "3628a17289aec41b365317ffee861682d0a513f5bac4fa1814c3a5989b8dfba7"
+  },
+  "JOB_STATUS.json": {
+   "bytes": 932,
+   "sha256": "076d5aed47c9eaac6ac3c41628bf17bf1028e731fd4b79abb29af21990ed6dbc"
+  }
+ }
+}

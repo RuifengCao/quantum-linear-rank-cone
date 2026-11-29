@@ -1,0 +1,28 @@
+{
+ "rays": 763,
+ "rows": 7,
+ "kappa": 1,
+ "lam": 2,
+ "seed": 20261210,
+ "found": 3,
+ "by_lambda": {
+  "2": 3
+ },
+ "best_residual": {
+  "445:2": 1,
+  "27:2": 2,
+  "163:2": 1,
+  "425:2": 2
+ },
+ "found_rows": [
+  94,
+  534,
+  24
+ ],
+ "seconds": {
+  "94": 328.061,
+  "534": 1014.454,
+  "24": 2055.898
+ },
+ "note": "rows refer to the input rays file"
+}

@@ -1,0 +1,31 @@
+{
+ "date": "2026-11-29",
+ "tag": "r77-sandbox",
+ "files": {
+  "README.txt": {
+   "bytes": 4730,
+   "sha256": "8badf2cee957c25ac8ff882dcf7b6239ff6309cceec702f2fc73e7b057f5dfc2"
+  },
+  "frontier_1032.npz": {
+   "bytes": 12837,
+   "sha256": "33a8b515f3a4db36524e96151c8a494a33dc9b3dd8ecc48a6248c7c71fefe471"
+  },
+  "oddchar_5.json": {
+   "bytes": 1171,
+   "sha256": "959d1d11f143a8b913244172410f88fea1c35daae94b9e94fb36453b2dbcfa32"
+  },
+  "realisations_3.npz": {
+   "bytes": 8150,
+   "sha256": "9aa0b646454d9464a2c2bb5b7967b6237304f11f357118371bcc978c1a7d59d2"
+  },
+  "status.json": {
+   "bytes": 15625,
+   "sha256": "2c42b9143b64f2788996c03d0b0f48c5e60f0672bd67ca67c3c84713688d6835"
+  },
+  "undecided_reps.npy": {
+   "bytes": 47248,
+   "sha256": "679f920ff8b320729fbc214ebbacd50eaf4e7f55c71d2fcc0346916d642052ec"
+  }
+ },
+ "note": "sha256 of every other file of this folder"
+}

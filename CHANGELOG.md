@@ -1,5 +1,36 @@
 # CHANGELOG
 
+## R77 (2026-11-29) -- results of `css-sweep9`; odd-characteristic screen of the rows realised since; gate G63
+- `results/2026-11-29_css-sweep9/` (job `css-sweep9`, 1.0 h on the 32-thread laptop, run on the R76 commit): four
+  searches of 3,600 s with seed 20261210 on each of the 7 rows registered in R76. It realised R30 rows 50, 184 and 838
+  (rows 24, 94 and 534 of the R75 list; N = 30, 28 and 28, so 60, 56 and 56 qubits at λ = 2) after 2,056 s, 328 s and
+  1,014 s; the other four (R30 rows 57, 303, 694 and 718) ended at best residuals 2, 1, 2 and 1. 3 hits in 28
+  search-hours, against about 0.03 per search-hour in `css-sweep7` and `css-sweep8` [empirical, small samples].
+- `results/2026-11-29_r77-sandbox/`: `realisations_3.npz`, `undecided_reps.npy` (the R75 list without the 3 new rows:
+  760 rows), `frontier_1032.npz` (8 of the 304 classes of R75 are violated by the new orbits; the other 296 cut all but
+  seven of the 760 rows, which got 7 new classes; 303 classes, greedy cover 179; every class re-checked exactly),
+  `oddchar_5.json`, `status.json` and README.txt. Re-checked: s41's verify; stabcert on the stored graphs; extreme rays
+  of QLR5 with tight rank 30; S6 orbits new against the 1,029 known; and with independent code (the library of the R56
+  review).
+- `oddchar_5.json` (sandbox): the screen of R75's `oddchar_270.json` (`scripts/s33_ci_oddchar.py`, s17's disjoint pairs)
+  on the five orbits realised since R74 over GF(2) only (R30 rows 50, 134, 184, 235 and 838): 1,470 pairs, all feasible
+  [floating-point LP verdicts]. Rows 807 and 973 are realised over GF(3) with rank function h (R56), so no form that
+  holds in odd characteristic can cut them. So the screen now covers all 277 orbits realised after submission without a
+  certificate for every d, and finds none outside an odd-d cone.
+- Counts: 1,915,914 excluded (unchanged), 1,032 known, 760 undecided (N = 22–32: 235, N = 33–40: 371, N = 41–64: 154);
+  391 orbits realised after submission, 114 of them certified for every d and 277 open. The new rows of the R60 list
+  came out feasible in the completed `ci3` run, as realised rows have to. No further search is registered.
+- `selftest.py`: gate G63 (the two manifests; the 7 rows of `css-sweep9` by its rule, from the outputs of `css-sweep7`
+  and `css-sweep8` with rows matched by the ray, against `jobs.json`, the job's status and its summary; its hits
+  re-checked; extreme rays, new orbits; the undecided list, counts, every_d, the ci3 block, qutrit_r56; the frontier;
+  the odd-characteristic record against s17's pairs, and that with `oddchar_270.json` and the two GF(3) rows it covers
+  the open list). A tamper test in the sandbox (one CSS column of R30 row 50 replaced by a copy of another, row 184
+  claimed certified for every d, a row dropped from the undecided list, one pair taken from the odd-characteristic
+  record) makes G63 fail each time and no other gate.
+- `VERSION`: R77. README: header; §2b (`css-sweep9`); §7 (an R77 sentence; the odd-characteristic screen in (c)); 80
+  gate lines (§2, §3, §9). `data/` and gates G0–G62 are unchanged. `selftest.py`: 63 gate lines, ALL PASS;
+  `selftest.py --full`: 80 gate lines, ALL PASS.
+
 ## R76 (2026-11-28) -- `css-sweep9` registered (four more CSS searches on the 7 rows still at residual 1)
 - `jobs.json`: `css-sweep9`, the CSS search of R52 (`scripts/s41_css_search.py`, seed 20261210, budget `32:3600x4`) on
   the 7 undecided rows whose last λ = 2 laptop search ended at best residual 1 (`css-sweep7`: R30 rows 303 and 838;

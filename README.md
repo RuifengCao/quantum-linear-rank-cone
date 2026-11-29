@@ -164,6 +164,11 @@ data bundled, a static Normaliz binary included, resumable long runs.
 > the two new folders.
 > Round R76 (2026-11-28) registers `css-sweep9` (README §2b): four more CSS searches with a new seed on the 7 rows that
 > `css-sweep7` and `css-sweep8` left at best residual 1. Nothing else changed.
+> Round R77 (2026-11-29) adds the results of `css-sweep9` (`results/2026-11-29_css-sweep9/`): it realised three of its 7
+> rows (R30 rows 50, 184 and 838; N = 30, 28 and 28); 1,032 orbits are known, 760 undecided. The odd-characteristic
+> screen of R75 now covers every orbit realised after submission without a certificate for every d
+> (`results/2026-11-29_r77-sandbox/oddchar_5.json`). No further search is registered. `data/` and gates G0–G62 are
+> unchanged; the new gate G63 checks the two new folders.
 > Release R37 ([10.5281/zenodo.23303466](https://doi.org/10.5281/zenodo.23303466))
 > is the archived version cited by the first version of the paper *Stabilizer entropy cones as self-dual slices of
 > linear rank cones: a five-party gap and dependence on the local dimension* (X. Song and R. Cao,
@@ -789,7 +794,7 @@ single-source lines in `data/dfz_ref28.csv`; optional `rays5` cross-check.
 
 ```
 # ---- A. Verify the completed results (optional, ~3 minutes in total) ----
-python3 selftest.py --full            # 79 gate lines + ALL PASS, ~8 min; must be all green first
+python3 selftest.py --full            # 80 gate lines + ALL PASS, ~8 min; must be all green first
 python3 scripts/s1_build_qlr.py --variant pure28 --workers 25     # seconds
 python3 scripts/s2_judge.py QLR_H_pure28.npy                      # expect: violated 0
 python3 scripts/s3_rank19.py QLR_H_pure28.npy                     # expect: 18/19, only #19 has rank 29
@@ -890,7 +895,7 @@ Release instead). Engine options can be overridden after `--`.
 | `css-sweep6` | X | done 2026-11-27 (`results/2026-11-27_css-sweep6/`, R71): realised rows 44, 91 and 233 of the R69 list (R30 rows 98, 172 and 409; N = 28) after 331 s, 566 s and 1,270 s; of the other 5, row 24 ended at best residual 2 and rows 167, 349, 518 and 541 at 1. Registered at most 1.0 h on 32 threads (R70, for daytime use): the CSS search of R52 (`scripts/s41_css_search.py`) with a new seed (20261207), four searches of 3,600 s (budget `30:3600x4`) on each of the 8 rows that `css-sweep5` left at best residual 1: rows 24, 44, 91, 167, 233, 349, 518 and 541 of `results/2026-11-27_r69-sandbox/undecided_reps.npy` (rows 24, 44, 91, 169, 235, 351, 520 and 543 of the R66 list; N = 18–30). 32 searches fill the 32 threads in one round. Why these rows: `css-sweep4` realised 2 of the 14 rows `css-sweep3` had left at residual 1, and `css-sweep5` 2 of the 15 `css-sweep4` had left there [empirical, small samples]. Tried in the sandbox for 5 s per search: runs, nothing found | 2 rows, 3 s |
 | `css-sweep7` | X | done 2026-11-28 (`results/2026-11-28_css-sweep7/`, R74): realised row 346 of the R71 list (R30 row 572; N = 28, 56 qubits) after 3,511 s; rows 165, 515 and 538 (R30 rows 303, 807 and 838) ended at best residual 1 again. Registered at most 1.0 h on 32 threads (R72, for daytime use): the CSS search of R52 (`scripts/s41_css_search.py`) with a new seed (20261208), eight searches of 3,600 s (budget `30:3600x8`) on each of the 4 rows that `css-sweep6` left at best residual 1: rows 165, 346, 515 and 538 of `results/2026-11-27_r71-sandbox/undecided_reps.npy` (rows 167, 349, 518 and 541 of the R69 list; N = 18–28). 32 searches fill the 32 threads in one round. These rows have had 8 searches each so far, all ending at residual 1; in the last three sweeps the rows at residual 1 were realised at 2 of 14, 2 of 15 and 3 of 8 [empirical, small samples]. Tried in the sandbox for 5 s per search: runs, nothing found | 2 rows, 3 s |
 | `css-sweep8` | X | done 2026-11-28 (`results/2026-11-28_css-sweep8/`, R75): realised R30 rows 134 and 235 (rows 66 and 124 of the R74 list; N = 30 and 28) after 2,016 s and 139 s; the other 18 ended at best residuals 1 (5 rows), 2 (10 rows), 3 (2 rows), 5 (1 row). Registered at most 2.0 h on 32 threads (R74, for daytime use): the CSS search of R52 (`scripts/s41_css_search.py`) with a new seed (20261209), three searches of 3,600 s (budget `32:3600x3`) on each of the 20 rows of `results/2026-11-28_r74-sandbox/undecided_reps.npy` with N ≤ 32 whose best residual over all earlier λ = 2 laptop searches (`css-sweep` … `css-sweep6`, `s44-a` … `s44-e`; rows matched by the ray) is 1, less the rows `css-sweep7` searched: rows 22, 24, 27, 66, 95, 124, 166, 178, 231, 375, 389, 427, 447, 470, 534, 549, 643, 678, 698 and 715 (R30 rows 48, 50, 57, 134, 184, 235, 304, 326, 410, 621, 648, 694, 718, 749, 834, 856, 998, 1052, 1076 and 1094; N = 26–32, one of them 32, so 64 qubits). 60 searches, two rounds. Why these rows: `css-sweep5`, `6` and `7` took only the rows the previous sweep had left at residual 1; rows that had reached 1 earlier and ended higher in the last sweep were dropped, yet in `css-sweep3` and `css-sweep4` such rows were realised in 3 of 16 one-hour searches, about as often as the others [empirical, small samples]. Gate G61 re-derives the rows from the outputs of those jobs. Tried in the sandbox for 3 s per search: runs, nothing found | 2 rows, 3 s |
-| `css-sweep9` | X | at most 1.0 h on 32 threads (R76, for daytime use): the CSS search of R52 (`scripts/s41_css_search.py`) with a new seed (20261210), four searches of 3,600 s (budget `32:3600x4`) on each of the 7 undecided rows whose last λ = 2 laptop search ended at best residual 1 (`css-sweep7`: R30 rows 303 and 838; `css-sweep8`: R30 rows 50, 57, 184, 694 and 718): rows 24, 27, 94, 163, 425, 445 and 534 of `results/2026-11-28_r75-sandbox/undecided_reps.npy` (N = 26–30). 28 searches, one round. Rows with N ≤ 30 at best residual 1 were realised at about 0.1 per search-hour in `css-sweep3` … `css-sweep6` (11 in 107) and at about 0.03 in `css-sweep7` and `css-sweep8` (3 in 89) [empirical, small samples]. Tried in the sandbox for 3 s per search: runs, nothing found | 2 rows, 3 s |
+| `css-sweep9` | X | done 2026-11-29 (`results/2026-11-29_css-sweep9/`, R77): realised R30 rows 50, 184 and 838 (rows 24, 94 and 534 of the R75 list; N = 30, 28 and 28) after 2,056 s, 328 s and 1,014 s; the other 4 ended at best residuals 1 (2 rows), 2 (2 rows). Registered at most 1.0 h on 32 threads (R76, for daytime use): the CSS search of R52 (`scripts/s41_css_search.py`) with a new seed (20261210), four searches of 3,600 s (budget `32:3600x4`) on each of the 7 undecided rows whose last λ = 2 laptop search ended at best residual 1 (`css-sweep7`: R30 rows 303 and 838; `css-sweep8`: R30 rows 50, 57, 184, 694 and 718): rows 24, 27, 94, 163, 425, 445 and 534 of `results/2026-11-28_r75-sandbox/undecided_reps.npy` (N = 26–30). 28 searches, one round. Rows with N ≤ 30 at best residual 1 were realised at about 0.1 per search-hour in `css-sweep3` … `css-sweep6` (11 in 107) and at about 0.03 in `css-sweep7` and `css-sweep8` (3 in 89) [empirical, small samples]. Tried in the sandbox for 3 s per search: runs, nothing found | 2 rows, 3 s |
 
 **Rule:** every tier-X job is handed over only after its smoke variant has
 passed in the sandbox (and, optionally, in the manual CI workflow
@@ -901,7 +906,7 @@ passed in the sandbox (and, optionally, in the manual CI workflow
 
 | Stage | Command essentials | Purpose / expectation |
 | --- | --- | --- |
-| selftest | `selftest.py [--full] [--workers N]` | 79 regression gate lines (G0–G62 with G2b and G10b, G29b, G31b–G36b, G38b–G43b, G47b) + ALL PASS; run first on any machine |
+| selftest | `selftest.py [--full] [--workers N]` | 80 regression gate lines (G0–G63 with G2b and G10b, G29b, G31b–G36b, G38b–G43b, G47b) + ALL PASS; run first on any machine |
 | s1 | `--variant pure28` (current) / `pure`, `v3`, `pure2` (historical) | build the H-representation; seconds |
 | s2 | `s2_judge.py <H.npy>` | 760 graph-state judge; `pure*` variants must give 0 violations |
 | s3 | `s3_rank19.py <H.npy> [--extra-rows X]` | tight-rank test of the 19 HEC rays; pure28 → 18/19 |
@@ -1300,6 +1305,11 @@ In R75 rows 807 and 973 are realised for qubits at λ = 4 by way of GF(4) (see (
 134 and 235 (rows 66 and 124 of the R74 list; N = 30 and 28) after 2,016 s and 139 s; the other 18 ended at best
 residuals 1 (5 rows), 2 (10 rows), 3 (2 rows), 5 (1 row); 1,029 orbits are known and 763 undecided. 5 frontier classes
 fell to the new orbits; the other 303 cut all but one of the 763 rows, which got a new class (greedy cover 179).
+In R77 `css-sweep9` (four searches of 3,600 s on the 7 rows `css-sweep7` and `css-sweep8` had left at residual 1)
+realised R30 rows 50, 184 and 838 (N = 30, 28 and 28); the other four (R30 rows 57, 303, 694 and 718) ended at best
+residuals 2, 1, 2 and 1; 1,032 orbits are known and 760 undecided (N = 22–32: 235, N = 33–40: 371, N = 41–64: 154). 8
+frontier classes fell to the new orbits; the other 296 cut all but seven of the 760 rows, which got 7 new classes
+(greedy cover 179). No further realisation search is registered.
 (c) Of the 10 orbits with at most 20 qubits, eight are realised at λ = 2: by `a2-long` (addendum 19) row 981, which
 is frontier ray 294, the last undecided ray of the R27 frontier (`docs/A2_stabilizer_vs_QLR.md`; 12 qubits at λ = 1,
 a 24-qubit certificate), and row 484 (15 qubits; 30); by `a2-long2` (addendum 20) rows 434 (13; 26) and 273 (15; 30); by `a2-long3` (addendum 21) row 517 (15; 30); by the CSS search (R52) rows 970 (17; 34), 396 and 995
@@ -1318,8 +1328,11 @@ U₂,₄, not its characteristic [inference], and all ten orbits with at most 20
 the five-party stabilizer cone depends on the local dimension stays open (for four parties it does not, for six it
 does: R32 §4.7, §4.8, §4.11); the odd-characteristic screen of R75 (`oddchar_270.json`: one common information with
 the forms of s33 on the 270 orbits realised after submission without a certificate for every d, 77,453 pairs, all
-feasible [empirical]) finds no candidate in the other direction either. DFZ's own six-variable list (arXiv:0910.0284
-§6: 3,490 inequalities, 2,395,095 with permuted forms; "hundreds" need two common informations) holds in every
+feasible [empirical]) finds no candidate in the other direction either; R77 extends it to the five orbits realised
+since over GF(2) only (`results/2026-11-29_r77-sandbox/oddchar_5.json`, 1,470 pairs, all feasible), and rows 807 and
+973 are realised over GF(3), so no form that holds in odd characteristic can cut them: the screen covers all 277
+orbits realised after submission without a certificate for every d. DFZ's own six-variable list (arXiv:0910.0284 §6:
+3,490 inequalities, 2,395,095 with permuted forms; "hundreds" need two common informations) holds in every
 characteristic, so it cannot separate the cones, but it may exclude other undecided rows — if that list can be
 obtained (the authors' site `code.ucsd.edu/zeger/linrank`, which also hosts `rays5`), testing h_norm of the undecided
 orbits against it is cheap. (d) S7′ (all
@@ -1427,7 +1440,7 @@ This repository is public at
 
 - **CI:** `.github/workflows/selftest.yml` installs `lrslib` and the Python
   requirements and runs `python3 selftest.py --full` on every push and pull
-  request (all 79 gate lines must pass). Every step has a time cap (job 60 min, `selftest.py --full` 40 min;
+  request (all 80 gate lines must pass). Every step has a time cap (job 60 min, `selftest.py --full` 40 min;
   each `apt-get update` attempt 150 s, three attempts), so a stalled package
   mirror fails the run within minutes instead of hanging for GitHub's 6-hour
   default; such a failure says nothing about the code -- re-run the job.

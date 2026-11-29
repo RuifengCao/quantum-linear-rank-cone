@@ -1,0 +1,53 @@
+{
+ "script": "scripts/s33_ci_oddchar.py (test_pair, instances; pairs as in s17 --pairs disjoint), run in the sandbox",
+ "rows30": [
+  50,
+  134,
+  184,
+  235,
+  838
+ ],
+ "pairs": 1470,
+ "verdicts": {
+  "feasible": 1470
+ },
+ "infeasible_rows": [],
+ "per_row": {
+  "50": {
+   "N": 30,
+   "pairs": 293,
+   "verdicts": {
+    "feasible": 293
+   }
+  },
+  "134": {
+   "N": 30,
+   "pairs": 297,
+   "verdicts": {
+    "feasible": 297
+   }
+  },
+  "184": {
+   "N": 28,
+   "pairs": 292,
+   "verdicts": {
+    "feasible": 292
+   }
+  },
+  "235": {
+   "N": 28,
+   "pairs": 292,
+   "verdicts": {
+    "feasible": 292
+   }
+  },
+  "838": {
+   "N": 28,
+   "pairs": 296,
+   "verdicts": {
+    "feasible": 296
+   }
+  }
+ },
+ "note": "the screen of results/2026-11-28_r75-sandbox/oddchar_270.json on the orbits realised since R74 over GF(2) only (R30 rows 134 and 235 of R75, and the rows realised here): every pair feasible [floating-point LP verdicts].  Rows 807 and 973 (R75) are realised over GF(3) with rank function h (R56), so no form that holds in odd characteristic can cut them.  With oddchar_270.json this covers every orbit realised after submission without a certificate for every d"
+}

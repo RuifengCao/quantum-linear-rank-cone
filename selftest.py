@@ -2161,6 +2161,100 @@ def main():
          f'{fr62}; odd-characteristic screen on the 270 open rows, {O62["pairs"]} pairs, all feasible {ok62d}; files match '
          f'the manifests {file62}')
 
+    # G63 (R77): results/2026-11-29_r77-sandbox.  css-sweep9 (results/2026-11-29_css-sweep9; four CSS searches on each
+    # of the rows of the R75 list that css-sweep7 or css-sweep8 left at best residual 1, rows matched by the ray, as
+    # registered in R76): the rows it realised are those of its realisations file, re-checked as in G56; every new row
+    # an extreme ray of QLR5 in a new S6 orbit; undecided_reps.npy is the R75 list without them; counts, every_d, the
+    # ci3 block, qutrit_r56 and the frontier; oddchar_5.json covers the open rows that neither oddchar_270.json nor the
+    # two rows realised over GF(3) (807, 973) cover, with s17's disjoint pairs, all feasible; the manifests of the two
+    # new folders.
+    D63 = os.path.join(base44, '2026-11-29_r77-sandbox')
+    D63j = os.path.join(base44, '2026-11-29_css-sweep9')
+    ST63 = _js20.load(open(os.path.join(D63, 'status.json')))
+    RF63, FN63 = ST63['realisations_files'], ST63['frontier']['file']
+    file63 = True
+    for d63, f63 in [(D63, ['README.txt', 'undecided_reps.npy', 'status.json', FN63, 'oddchar_5.json'] + RF63),
+                     (D63j, ['JOB_STATUS.json', 'css-sweep9.log', 'css_sweep9.npz', 'css_sweep9.npz.json',
+                             'css_sweep9.plain.npz'])]:
+        M63 = _js20.load(open(os.path.join(d63, 'manifest.json')))
+        file63 = file63 and sorted(M63['files']) == sorted(f63) and all(
+            _h33.sha256(open(os.path.join(d63, f), 'rb').read()).hexdigest() == e['sha256'] for f, e in M63['files'].items())
+    i62 = np.flatnonzero(keep62)
+    res1_63 = ({tuple(int(x) for x in U44[i59[int(k.split(':')[0])]]) for k, v in J61['best_residual'].items() if v == 1}
+               | {tuple(int(x) for x in U44[i61[int(k.split(':')[0])]]) for k, v in J62['best_residual'].items() if v == 1})
+    rows9_63 = [k for k in range(L62.shape[0]) if tuple(int(x) for x in L62[k]) in res1_63]
+    cmd9_63 = JJ61['css-sweep9']['cmd']
+    J63 = _js20.load(open(os.path.join(D63j, 'css_sweep9.npz.json')))
+    JS63 = _js20.load(open(os.path.join(D63j, 'JOB_STATUS.json')))
+    tr63 = sorted(set(int(k.split(':')[0]) for k in J63['best_residual']) | set(J63['found_rows']))
+    ok63a = (len(rows9_63) == 7 and tr63 == rows9_63 == ST63['css_sweep9']['rows75']
+             and _re61.search(r'--rows (\S+)', cmd9_63).group(1) == ','.join(map(str, rows9_63))
+             and cmd9_63.count('results/2026-11-28_r75-sandbox/undecided_reps.npy') == 2
+             and '--budget 32:3600x4 --seed 20261210 --out css_sweep9.npz' in cmd9_63
+             and JS63['cmd'] == cmd9_63 and JS63['exit_code'] == 0
+             and (J63['rays'], J63['rows'], J63['lam'], J63['seed']) == (L62.shape[0], 7, 2, 20261210)
+             and len(RF63) == (1 if J63['found_rows'] else 0))
+    Q63 = np.load(os.path.join(D63, RF63[0]), allow_pickle=False) if RF63 else None
+    rows63 = [int(x) for x in Q63['row']] if RF63 else []
+    if RF63:
+        gr63 = [bool(x) for x in Q63['graph']]
+        ok63a = (ok63a and len(rows63) == len(set(rows63)) and keep62[rows63].all()
+                 and sorted(J63['found_rows']) == sorted(int(x) for x in Q63['row75'])
+                 and [int(i62[int(x)]) for x in Q63['row75']] == rows63 and [int(i53[int(x)]) for x in Q63['row60']] == rows63
+                 and set(str(x) for x in Q63['job']) == {'css-sweep9'} and (Q63['lam'] == 2).all()
+                 and np.array_equal(Q63['rep'].astype(np.int64), U44[rows63]) and all(gr63)
+                 and sum(_sc.verify_realisation(U44[r], 2, Q63['sizes'][k], Q63['rows'][k]) for k, r in enumerate(rows63))
+                 == len(rows63)
+                 and sum(_css47.verify(U44[r], 1, [int(c) for c in Q63['cols'][k][:int(Q63['m'][k])]])[0]
+                         for k, r in enumerate(rows63)) == len(rows63))
+    V63 = HF44 @ U44[rows63].T
+    ne63 = sum(1 for k in range(len(rows63)) if V63[:, k].min() >= 0 and core.rank_mod_p(HF44[V63[:, k] == 0]) == 30)
+    c63r = core.class_reps(U44[rows63], core.perms31_s6(), offset=4096, width='u16')[0] if rows63 else []
+    no63 = len(set(c63r)) == len(rows63) and not (
+        set(c63r) & (set(c44) | set(c45) | set(c46) | set(c47) | set(c48) | set(c49) | set(c50) | set(c52) | set(c53)
+                     | set(c55) | set(c56) | set(c58) | set(c59r) | set(c61r) | set(c62r)))
+    keep63 = keep62.copy()
+    keep63[rows63] = False
+    L63 = np.load(os.path.join(D63, 'undecided_reps.npy')).astype(np.int64)
+    EV63 = ST63['every_d']
+    acc63 = (np.array_equal(L63, U44[keep63])
+             and ST63['known_extreme_ray_orbits'] == ST62['known_extreme_ray_orbits'] + len(rows63)
+             and ST63['realised_after_submission'] == ST62['realised_after_submission'] + len(rows63)
+             and ST63['realised_rows_r77'] == rows63 and ST63['excluded'] == ST62['excluded']
+             and ST63['undecided'] == L63.shape[0] == ST62['undecided'] - len(rows63)
+             and EV63['rows'] == EV62['rows'] and EV63['unimodular'] == EV62['unimodular']
+             and EV63['open_rows'] == sorted(EV62['open_rows'] + rows63) and EV63['open'] == len(EV63['open_rows'])
+             and EV63['unimodular'] + EV63['open'] == ST63['realised_after_submission']
+             and ST63['qutrit_r56'] == ST62['qutrit_r56'])
+    C63 = ST63['ci3']
+    new63 = sorted(int(i53.tolist().index(r)) for r in rows63)
+    ok63c = ({k: v for k, v in C63.items() if k != 'realised_rows60'}
+             == {k: v for k, v in ST62['ci3'].items() if k != 'realised_rows60'}
+             and {k: v for k, v in C63['realised_rows60'].items() if int(k) not in new63} == ST62['ci3']['realised_rows60']
+             and all(C63['realised_rows60'][str(k)]['ci3'] == 'feasible' and R60c[str(k)]['infeasible'] is None
+                     for k in new63))
+    F63 = np.load(os.path.join(D63, FN63), allow_pickle=False)
+    fr63 = bool(np.array_equal(F63['rows'], np.flatnonzero(keep63))
+                and F63['cut'].shape == (F63['classes'].shape[0], L63.shape[0])
+                and F63['cut'].any(0).all() and F63['cut'][F63['greedy_cover']].any(0).all())
+    O63 = _js20.load(open(os.path.join(D63, 'oddchar_5.json')))
+    gf3_63 = ST62['qutrit_r56']['rows']
+    ok63d = (O63['rows30'] == sorted(set(EV63['open_rows']) - set(O62['rows30']) - set(gf3_63))
+             and sorted(O62['rows30'] + O63['rows30'] + gf3_63) == EV63['open_rows']
+             and O63['infeasible_rows'] == [] and O63['verdicts'] == {'feasible': O63['pairs']}
+             and sorted(int(k) for k in O63['per_row']) == O63['rows30']
+             and all(v['pairs'] == v['verdicts'].get('feasible', -1)
+                     == len(_ci22.pairs_for(_ci22.h_norm(U44[int(k)]), 'disjoint')) for k, v in O63['per_row'].items())
+             and sum(v['pairs'] for v in O63['per_row'].values()) == O63['pairs'])
+    gate('G63 laptop piece of 2026-11-29: css-sweep9; odd-characteristic screen of the rows realised since',
+         ok63a and ok63c and ok63d and ne63 == len(rows63) and no63 and acc63 and fr63 and file63,
+         f'css-sweep9 on the {len(rows9_63)} rows left at residual 1 realised {len(rows63)} (R30 rows {rows63}), re-verified '
+         f'{ok63a}; {ne63} extreme rays of QLR5, new S6 orbits {no63}; {ST63["known_extreme_ray_orbits"]} known / '
+         f'{ST63["undecided"]} undecided, every d {EV63["unimodular"]} certified / {EV63["open"]} open {acc63}; ci3 block '
+         f'{ok63c}; frontier {F63["classes"].shape[0]} classes, greedy cover {len(F63["greedy_cover"])} cuts every row '
+         f'{fr63}; odd-characteristic screen on {len(O63["rows30"])} more open rows, {O63["pairs"]} pairs, all feasible, '
+         f'with oddchar_270 and the two GF(3) rows all {EV63["open"]} open rows {ok63d}; files match the manifests {file63}')
+
     if a.full:
         R29l = _r29.lrs_rays(A29)
         if R29l is None:
